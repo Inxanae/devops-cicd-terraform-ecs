@@ -1,13 +1,9 @@
-# ============================================
-# Use existing default VPC and Subnets
-# ============================================
-
-# Get the default VPC that already exists in your AWS account
+# Use the existing default VPC
 data "aws_vpc" "default" {
   default = true
 }
 
-# Get all default subnets inside that VPC
+# Get the default subnets of that VPC
 data "aws_subnets" "default" {
   filter {
     name   = "vpc-id"
@@ -15,14 +11,11 @@ data "aws_subnets" "default" {
   }
 }
 
-# Output the default VPC ID (for reference)
+# Output values for reference
 output "default_vpc_id" {
-  description = "ID of the default VPC"
-  value       = data.aws_vpc.default.id
+  value = data.aws_vpc.default.id
 }
 
-# Output the list of default subnet IDs (for reference)
 output "default_subnets" {
-  description = "List of subnet IDs in the default VPC"
-  value       = data.aws_subnets.default.ids
+  value = data.aws_subnets.default.ids
 }
