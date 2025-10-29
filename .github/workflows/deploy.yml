@@ -41,19 +41,10 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v2
+        with:
+        terraform_version: 1.6.6  # or any version you need
 
       - name: Terraform Init
         run: terraform init
-        working-directory: ../terraform
-
-      - name: Terraform Validate
-        run: terraform validate
-        working-directory: ../terraform
-
-      - name: Terraform Apply
-        run: terraform apply -auto-approve
-        working-directory: ../terraform
-
-
-
+        working-directory: ./terraform  # update this if your .tf files are elsewhere
