@@ -27,7 +27,7 @@ jobs:
           context: ./devops-project
           file: ./devops-project/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/devops-app:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/devops-app:latest
 
 
 
