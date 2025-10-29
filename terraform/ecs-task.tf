@@ -7,9 +7,8 @@ resource "aws_ecs_task_definition" "app_task" {
 
   container_definitions = jsonencode([
     {
-      name      = "devops-app"
-      image     = "vigneshvellaidurai/devops-app:latest"
-      essential = true
+      name  = "devops-app"
+      image = "${var.dockerhub_username}/devops-app:latest"
       portMappings = [
         {
           containerPort = 5000
