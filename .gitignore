@@ -13,3 +13,13 @@
 __pycache__/
 *.pyc
 .env
+echo ".terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+*.zip
+*.tar
+*.log
+*.bak
+*.tmp
+" > .gitignore
