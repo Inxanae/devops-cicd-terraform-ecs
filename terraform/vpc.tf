@@ -1,24 +1,20 @@
-resource "aws_vpc" "main" {
-  cidr_block = "10.0.0.0/16"
-  tags = {
-    Name = "devops-vpc"
+# Use the existing default VPC
+data "aws_vpc" "default" {
+  default = true
+}
+
+# Get the default subnets of that VPC
+data "aws_subnets" "default" {
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
   }
 }
 
-resource "aws_subnet" "public" {
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.0.1.0/24"
-  availability_zone       = "ap-south-1a"
-  map_public_ip_on_launch = true
-
-  tags = {
-    Name = "devops-subnet"
-  }
+output "default_vpc_id" {
+  value = data.aws_vpc.default.id
 }
 
-resource "aws_internet_gateway" "igw" {
-  vpc_id = aws_vpc.main.id
-  tags = {
-    Name = "devops-igw"
-  }
+output "default_subnets" {
+  value = data.aws_subnets.default.ids
 }
